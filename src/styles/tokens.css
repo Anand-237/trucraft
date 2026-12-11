@@ -1,0 +1,28 @@
+:root {
+  /* Core Bright Architectural Light-Blue Palette */
+  --tc-white: #ffffff;
+  --tc-offwhite: #f7fafc;
+  --tc-pale-blue: #eff8fd;
+  --tc-soft-blue: #dff2fc;
+  --tc-light-blue: #bfe5fa;
+  --tc-medium-blue: #8ccceb;
+  --tc-red: #a60000;
+  --tc-yellow: #f5ce22;
+  --tc-ink: #171717;
+  --tc-ink-muted: #4a5568;
+  --tc-border: rgba(140, 204, 235, 0.45);
+  --tc-border-strong: rgba(140, 204, 235, 0.85);
+
+  /* Typography */
+  --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Radii & Subtle Architectural Elevation */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --shadow-architectural: 0 14px 36px -14px rgba(23, 23, 23, 0.08), 0 4px 12px -4px rgba(23, 23, 23, 0.04);
+  --shadow-hover: 0 20px 44px -16px rgba(23, 23, 23, 0.11), 0 8px 20px -6px rgba(23, 23, 23, 0.05);
+}
