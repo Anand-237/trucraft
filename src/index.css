@@ -1,0 +1,114 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--tc-white);
+    color: var(--tc-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--tc-white);
+    color: var(--tc-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--tc-ink);
+  }
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 10000;
+  background: var(--tc-light-blue);
+  color: var(--tc-ink);
+  border: 1px solid var(--tc-medium-blue);
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid var(--tc-ink);
+  outline-offset: 2px;
+}
+
+/* Accessible focus-visible outlines */
+:where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--tc-ink);
+  outline-offset: 3px;
+}
+
+/* Visually hidden utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Subtle architectural grid background */
+.arch-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(140, 204, 235, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(140, 204, 235, 0.14) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.arch-grid-bg-fine {
+  background-image:
+    linear-gradient(to right, rgba(140, 204, 235, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(140, 204, 235, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Horizontal gallery scrollbar suppression */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced motion adjustments */
+@media (prefers-reduced-motion: reduce) {
+  .tc-float-slow {
+    animation: none !important;
+  }
+}
+
+@keyframes tc-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.tc-float-slow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: tc-float 7s ease-in-out infinite;
+  }
+}
