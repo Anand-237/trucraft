@@ -49,7 +49,7 @@ export function AboutSection() {
 
       <div className="relative grid w-full items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8 xl:gap-14 xl:px-12 2xl:px-16">
         {/* Editorial Left Photography Column */}
-        <div className="relative lg:col-span-6">
+        <div className="relative pb-5 sm:pb-0 lg:col-span-6">
           <div ref={parallaxCardRef} className="relative">
             <ImageReveal
               src={BRAND.aboutImage}
@@ -60,7 +60,7 @@ export function AboutSection() {
 
             {/* Secondary Interior Detail Photograph */}
             <div
-              className="tc-float-slow absolute -bottom-5 right-3 hidden w-44 overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_16px_38px_-12px_rgba(23,23,23,0.15)] sm:block lg:-right-3 xl:w-52"
+              className="tc-float-slow absolute -bottom-4 right-2 w-32 overflow-hidden rounded-xl border-2 border-white bg-white shadow-[0_16px_38px_-12px_rgba(23,23,23,0.15)] sm:-bottom-5 sm:right-3 sm:w-44 sm:rounded-2xl sm:border-4 lg:-right-3 xl:w-52"
             >
               <img
                 src={BRAND.aboutFloatingImage}

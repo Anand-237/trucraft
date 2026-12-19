@@ -190,7 +190,7 @@ export function HeroSection() {
           initial={shouldAnimate ? { opacity: 0, y: 24 } : false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: shouldAnimate ? 0.3 : 0, ease: KINETIC_EASE }}
-          className="relative lg:col-span-5"
+          className="relative pb-4 sm:pb-0 lg:col-span-5"
         >
           <TiltCard
             maxTilt={4}
@@ -209,7 +209,7 @@ export function HeroSection() {
             initial={shouldAnimate ? { opacity: 0, y: 20 } : false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: shouldAnimate ? 0.55 : 0, ease: KINETIC_EASE }}
-            className="tc-float-slow absolute -bottom-4 left-2 hidden w-40 overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_16px_38px_-12px_rgba(23,23,23,0.16)] sm:block lg:-left-4 xl:w-48"
+            className="tc-float-slow absolute -bottom-3 left-2 w-28 overflow-hidden rounded-xl border-2 border-white bg-white shadow-[0_16px_38px_-12px_rgba(23,23,23,0.16)] sm:-bottom-4 sm:w-40 sm:rounded-2xl sm:border-4 lg:-left-4 xl:w-48"
           >
             <img
               src={BRAND.heroFloatingImage}
