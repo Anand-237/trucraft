@@ -197,8 +197,8 @@ export function HeroSection() {
             className="relative mx-auto w-full max-w-xl xl:max-w-2xl rounded-[28px] border border-[#8CCCEB]/60 bg-white/95 p-3 shadow-[0_22px_54px_-18px_rgba(23,23,23,0.12)] backdrop-blur-md"
           >
             <ImageReveal
-              src={BRAND.aboutImage}
-              alt="Modern corporate and IT open office interior featuring linear LED lighting, exposed ducting, ergonomic seating, and biophilic planters"
+              src={BRAND.heroShowcaseImage}
+              alt="Curved glass executive collaboration hub beneath floating acoustic ceiling clouds and warm terracotta soffit crafted by TRUCRAFT INTERIOR"
               priority
               className="aspect-[4/3] sm:max-h-[54vh] rounded-[22px]"
             />
@@ -212,8 +212,8 @@ export function HeroSection() {
             className="tc-float-slow absolute -bottom-4 left-2 hidden w-40 overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_16px_38px_-12px_rgba(23,23,23,0.16)] sm:block lg:-left-4 xl:w-48"
           >
             <img
-              src={BRAND.loungeImage}
-              alt="Warm timber-batten lounge and crisp white pantry counter crafted by TRUCRAFT INTERIOR"
+              src={BRAND.heroFloatingImage}
+              alt="Warm timber-clad architectural corridor with recessed backlit showcase wall and glass entry doors"
               className="aspect-[4/3] w-full object-cover"
             />
           </motion.div>

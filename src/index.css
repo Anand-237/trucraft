@@ -93,8 +93,7 @@
 
 /* Reduced motion adjustments */
 @media (prefers-reduced-motion: reduce) {
-  .tc-float-slow,
-  .tc-marquee-ltr {
+  .tc-float-slow {
     animation: none !important;
   }
 }
@@ -111,21 +110,5 @@
 .tc-float-slow {
   @media (prefers-reduced-motion: no-preference) {
     animation: tc-float 7s ease-in-out infinite;
-  }
-}
-
-@keyframes tc-marquee-ltr {
-  0% {
-    transform: translate3d(-50%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0%, 0, 0);
-  }
-}
-
-.tc-marquee-ltr {
-  @media (prefers-reduced-motion: no-preference) {
-    animation: tc-marquee-ltr 34s linear infinite;
-    will-change: transform;
   }
 }

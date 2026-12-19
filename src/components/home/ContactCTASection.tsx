@@ -50,7 +50,7 @@ export function ContactCTASection() {
             className="pointer-events-none absolute inset-y-0 right-0 hidden w-2/5 overflow-hidden lg:block"
           >
             <img
-              src={BRAND.loungeImage}
+              src={BRAND.ctaVignetteImage}
               alt=""
               loading="lazy"
               className="h-full w-full object-cover opacity-20"

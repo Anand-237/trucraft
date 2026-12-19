@@ -53,7 +53,7 @@ export function AboutSection() {
           <div ref={parallaxCardRef} className="relative">
             <ImageReveal
               src={BRAND.aboutImage}
-              alt="Corporate and IT floorplate engineered by TRUCRAFT INTERIOR featuring exposed ducting, continuous LED lines, and biophilic planters"
+              alt="Corporate and IT floorplate engineered by TRUCRAFT INTERIOR featuring suspended acoustic ceiling baffles, continuous LED lines, and glass suites"
               className="aspect-[4/3] rounded-[28px] border border-[#8CCCEB]/60 shadow-[0_20px_50px_-18px_rgba(23,23,23,0.12)]"
               badge="ARCHITECTURAL EXECUTION"
             />
@@ -63,8 +63,8 @@ export function AboutSection() {
               className="tc-float-slow absolute -bottom-5 right-3 hidden w-44 overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_16px_38px_-12px_rgba(23,23,23,0.15)] sm:block lg:-right-3 xl:w-52"
             >
               <img
-                src={BRAND.loungeImage}
-                alt="Timber-batten ceiling and bespoke interior counter detail"
+                src={BRAND.aboutFloatingImage}
+                alt="Walnut-paneled private executive suite with acoustic wall board and indoor greenery"
                 loading="lazy"
                 className="aspect-[4/3] w-full object-cover"
               />

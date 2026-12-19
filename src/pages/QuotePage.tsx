@@ -294,8 +294,8 @@ export function QuotePage() {
                     {[
                       'Turnkey Interior Solutions',
                       'Corporate & IT Interiors',
-                      'Laboratory Setup & Specialized Interiors',
-                      'Residential Interiors',
+                      'Glass Partitions & Acoustic Cabins',
+                      'Custom Millwork & Collaborative Huddle Rooms',
                     ].map((cat) => (
                       <label
                         key={cat}

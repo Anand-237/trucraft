@@ -20,8 +20,8 @@ export interface ServiceItem {
 
 export type ProjectCategory =
   | 'Corporate'
-  | 'Laboratory'
-  | 'Residential'
+  | 'Technical Suites'
+  | 'Lounge & Millwork'
   | 'Turnkey Projects';
 
 export interface ProjectItem {
@@ -81,9 +81,14 @@ export const BRAND = {
   heroDescription:
     'Transforming ideas into exceptional spaces through innovative design, precision execution and complete interior solutions.',
   logoPath: '/assets/trucraft-logo.png',
-  heroImage: '/assets/trucraft-hero-cafeteria.jpg',
-  aboutImage: '/assets/trucraft-corporate-workspace.jpg',
-  loungeImage: '/assets/trucraft-lounge-interior.jpg',
+  heroImage: '/assets/gallery/dscf9296.jpg',
+  heroShowcaseImage: '/assets/gallery/dscf1057.jpg',
+  heroFloatingImage: '/assets/gallery/dscf0885.jpg',
+  aboutImage: '/assets/gallery/dscf8481.jpg',
+  aboutFloatingImage: '/assets/gallery/dscf8499.jpg',
+  aboutPageHeroImage: '/assets/gallery/dscf8590.jpg',
+  loungeImage: '/assets/gallery/dscf9297.jpg',
+  ctaVignetteImage: '/assets/gallery/dscf8582.jpg',
   contactPlaceholders: {
     address: '[Client Office Address Placeholder — City, State, PIN]',
     phone: '[+91 00000 00000 — Replace with Client Number]',
@@ -120,8 +125,8 @@ export const SERVICES: ServiceItem[] = [
       'Complete end-to-end delivery uniting architectural design, technical planning, material procurement, site execution, and final commissioning.',
     description:
       'TRUCRAFT INTERIOR manages every discipline under one accountable roof. By integrating spatial design, MEP coordination, civil works, custom joinery, procurement, and quality sign-off into a unified schedule, we eliminate multi-vendor friction and deliver cohesive environments ready for immediate occupancy.',
-    image: BRAND.heroImage,
-    imageAlt: 'Bright contemporary collaborative dining and break-out interior with modular ceiling and crisp furnishings',
+    image: '/assets/gallery/dscf0908.jpg',
+    imageAlt: 'Daylight-filled corporate interior with vertical timber louvers, suspended drum pendants, and ergonomic workstations',
     accentColor: '#8CCCEB',
     highlights: [
       'Unified design-and-build contract with single-point accountability',
@@ -148,8 +153,8 @@ export const SERVICES: ServiceItem[] = [
       'Ergonomic workstations, acoustically balanced meeting rooms, executive suites, break-out cafés, and resilient IT infrastructure integration.',
     description:
       'Modern corporate and technology teams require spaces that support deep focus, spontaneous collaboration, and continuous connectivity. We engineer bright, biophilic, and adaptable workplaces featuring precision lighting, clean cable management, exposed or modular ceilings, and inviting social zones.',
-    image: BRAND.aboutImage,
-    imageAlt: 'Open-plan corporate and IT workstation floorplate with linear lighting, exposed ducting, and biophilic planters',
+    image: '/assets/gallery/dscf8567.jpg',
+    imageAlt: 'Open-plan corporate and IT workstation floorplate with linear lighting, copper-toned exposed ducting, and biophilic planters',
     accentColor: '#8CCCEB',
     highlights: [
       'High-density ergonomic workstation bays with structured cabling',
@@ -166,60 +171,60 @@ export const SERVICES: ServiceItem[] = [
     environments: ['IT & Software Campuses', 'Corporate Headquarters', 'R&D Hubs', 'Co-Working Floors'],
   },
   {
-    id: 'laboratory',
-    slug: 'laboratory-setup-and-specialized-interiors',
+    id: 'acoustic-cabins',
+    slug: 'glass-partitions-and-acoustic-cabins',
     index: '03',
-    title: 'Laboratory Setup & Specialized Interiors',
-    shortTitle: 'Laboratory & Specialized',
-    subtitle: 'Precision Environments Built for Technical Rigor',
+    title: 'Glass Partitions & Acoustic Cabins',
+    shortTitle: 'Acoustic Cabins',
+    subtitle: 'Framed Glass Enclosures & Climate-Controlled Focus Suites',
     summary:
-      'Purpose-engineered laboratory and technical spaces integrating chemical-resistant surfaces, controlled utilities, ventilation, and safety workflows.',
+      'Precision-engineered glass partitions, frosted privacy panels, circular architectural luminaires, and dedicated climate zoning for quiet executive suites.',
     description:
-      'Specialized laboratory environments demand exact tolerances, cleanability, and reliable utility distribution. TRUCRAFT INTERIOR approaches laboratory fit-outs with methodical engineering discipline—coordinating lab furniture layouts, specialized flooring, air-handling interfaces, and emergency safety zones.',
-    image: BRAND.loungeImage,
-    imageAlt: 'Precision architectural interior surfaces and coordinated ceiling utilities in a bright modern facility',
+      'Modern offices require acoustic privacy without sacrificing daylight or visual openness. TRUCRAFT INTERIOR builds crisp black-framed glass enclosures, frosted privacy glazing, integrated overhead luminaires, and quiet climate-controlled cabins engineered for leadership offices and focused meetings.',
+    image: '/assets/gallery/dscf0928.jpg',
+    imageAlt: 'Crisp white glass-partitioned executive cabin with circular overhead luminaire, frosted glass wall, and ergonomic seating',
     accentColor: '#A60000',
     highlights: [
-      'Task-specific zoning for wet labs, dry instrumentation, and clean areas',
-      'Coordinated service spines for power, data, compressed air, and exhaust',
-      'Chemical-resistant, low-particulate, and easy-to-sanitize surface specs',
-      'Strict adherence to safety clearances, egress, and workflow ergonomics',
+      'Full-height acoustic toughened glass partitions with slim dark mullions',
+      'Frosted architectural privacy films and precision hardware alignment',
+      'Integrated circular LED luminaires and dedicated split/cassette HVAC zoning',
+      'Clean monolithic flooring and seamless perimeter acoustic sealing',
     ],
     deliverables: [
-      { phase: 'Technical Requirements Mapping', detail: 'Equipment load schedules, utility matrices, and containment zoning.' },
-      { phase: 'MEP & Utility Coordination', detail: 'Dedicated service routing, filtration interfaces, and lighting lux planning.' },
-      { phase: 'Specialized Installation', detail: 'Precision benching, seamless vinyl/epoxy flooring, and sealed partitions.' },
-      { phase: 'Verification & Handover', detail: 'Utility integrity checks, safety signage, and maintenance manuals.' },
+      { phase: 'Partition & Acoustic Layout', detail: 'Cabin zoning, door swing clearance, and acoustic rating specification.' },
+      { phase: 'Glazing & Lighting Integration', detail: 'Toughened glass panels, privacy films, and glare-free ceiling lighting.' },
+      { phase: 'Precision Installation', detail: 'Plumb framing, concealed tracks, and HVAC commissioning.' },
+      { phase: 'Verification & Handover', detail: 'Door alignment checks, acoustic seal inspection, and handover walkthrough.' },
     ],
-    environments: ['Testing & Quality Labs', 'Clean Technical Rooms', 'Diagnostic Centers', 'R&D Instrumentation Suites'],
+    environments: ['Executive Cabins', 'Glass Meeting Rooms', 'Quiet Focus Suites', 'Private Consultation Pods'],
   },
   {
-    id: 'residential',
-    slug: 'residential-interiors',
+    id: 'custom-millwork',
+    slug: 'custom-millwork-and-huddle-rooms',
     index: '04',
-    title: 'Residential Interiors',
-    shortTitle: 'Residential Interiors',
-    subtitle: 'Refined Living Spaces Tailored to Everyday Life',
+    title: 'Custom Millwork & Collaborative Huddle Rooms',
+    shortTitle: 'Millwork & Huddle Rooms',
+    subtitle: 'Bespoke Joinery, Backlit Shelving & Acoustic Wall Systems',
     summary:
-      'Thoughtfully crafted residences combining natural daylight, bespoke joinery, tactile materials, and intelligent spatial storage.',
+      'Warm architectural woodwork, illuminated display shelving, upholstered acoustic wall panels, and power-ready huddle suites crafted to exact tolerances.',
     description:
-      'A home should balance timeless visual calm with effortless daily functionality. Our residential practice designs and executes bespoke living rooms, modular kitchens, serene bedrooms, and home offices—crafted with meticulous attention to joinery tolerances, lighting warmth, and material longevity.',
-    image: BRAND.loungeImage,
-    imageAlt: 'Warm timber architectural cladding, crisp white counter, and contemporary lounge seating',
+      'Thoughtful joinery and tactile acoustic wall treatments transform small team rooms into inviting, distraction-free collaboration hubs. Our millwork team fabricates and installs custom wood wall cladding, backlit display niches, concealed base cabinetry, and fabric acoustic paneling.',
+    image: '/assets/gallery/dscf8525.jpg',
+    imageAlt: 'Warm oak cabinetry with backlit display shelving, grey acoustic wall panels, and power-ready huddle table',
     accentColor: '#F5CE22',
     highlights: [
-      'Bespoke modular kitchens, wardrobes, and architectural wall paneling',
-      'Layered ambient, task, and accent lighting scenes',
-      'Material curation balancing aesthetics, durability, and maintenance ease',
-      'Clean execution schedules respectful of residential communities',
+      'Custom wood wall paneling with backlit display shelving and storage cabinetry',
+      'Upholstered fabric acoustic panels with integrated power and data outlets',
+      'Perforated acoustic ceiling tiles and coordinated biophilic accents',
+      'Factory-finished joinery tolerances for crisp edge alignment',
     ],
     deliverables: [
-      { phase: 'Lifestyle & Spatial Study', detail: 'Family workflow mapping, storage planning, and daylight optimization.' },
-      { phase: 'Material & Finish Board', detail: 'Curated veneers, stones, fabrics, hardware, and lighting fixtures.' },
-      { phase: 'Precision Craftsmanship', detail: 'Factory-precision woodwork, stone cladding, and paint finishing.' },
-      { phase: 'White-Glove Handover', detail: 'Deep cleaning, hardware alignment, and move-in ready presentation.' },
+      { phase: 'Joinery & Spatial Study', detail: 'Millwork shop drawings, storage elevations, and lighting integration.' },
+      { phase: 'Material & Finish Board', detail: 'Curated wood laminates, acoustic fabrics, hardware, and LED profiles.' },
+      { phase: 'Precision Craftsmanship', detail: 'Factory-finished woodwork, concealed wiring, and acoustic wall fitting.' },
+      { phase: 'White-Glove Handover', detail: 'Hardware alignment, lighting checks, and ready-to-use presentation.' },
     ],
-    environments: ['Apartments & Penthouses', 'Independent Villas', 'Executive Residences', 'Private Home Studios'],
+    environments: ['Huddle & Team Rooms', 'Executive Lounges', 'Custom Storage Walls', 'Acoustic Feature Suites'],
   },
   {
     id: 'quality-delivery',
@@ -232,8 +237,8 @@ export const SERVICES: ServiceItem[] = [
       'Structured quality assurance, transparent cost control, milestone tracking, and reliable project handover across every engagement.',
     description:
       'Great design only succeeds when executed with discipline. Quality, Commitment & On-Time Delivery is both a core pillar and a dedicated service promise at TRUCRAFT INTERIOR—anchored by proactive procurement scheduling, multi-stage site audits, and clear client reporting.',
-    image: BRAND.heroImage,
-    imageAlt: 'Crisp, clean-finished architectural interior reflecting precision workmanship and aligned grid geometry',
+    image: '/assets/gallery/dscf0201.jpg',
+    imageAlt: 'Executive boardroom featuring suspended rectangular LED lighting, frosted glass partitions, and precision finishing',
     accentColor: '#8CCCEB',
     highlights: [
       'Milestone-driven project schedules with proactive critical-path tracking',
@@ -254,8 +259,8 @@ export const SERVICES: ServiceItem[] = [
 export const PROJECT_CATEGORIES: ('All' | ProjectCategory)[] = [
   'All',
   'Corporate',
-  'Laboratory',
-  'Residential',
+  'Technical Suites',
+  'Lounge & Millwork',
   'Turnkey Projects',
 ];
 
@@ -269,8 +274,8 @@ export const PROJECTS: ProjectItem[] = [
     sampleNotice: 'Sample Showcase — Client visual provided; project details are illustrative placeholders until client metadata is supplied.',
     locationPlaceholder: '[Location Placeholder — Client Asset Pending]',
     scopePlaceholder: '[Corporate & IT Interior Fit-Out — Sample Scope]',
-    image: BRAND.aboutImage,
-    imageAlt: 'Sample corporate and IT open office interior featuring linear LEDs, exposed HVAC ducts, ergonomic seating, and planter dividers',
+    image: '/assets/gallery/dscf8494.jpg',
+    imageAlt: 'Sample corporate and IT open office floorplate featuring linear LEDs, suspended acoustic baffles, and ergonomic workstation rows',
     summary:
       'An expansive, daylight-balanced technology floorplate pairing exposed architectural MEP services with acoustic carpet zoning and biophilic planter partitions.',
     designNarrative:
@@ -297,7 +302,7 @@ export const PROJECTS: ProjectItem[] = [
     sampleNotice: 'Sample Showcase — Client visual provided; project details are illustrative placeholders until client metadata is supplied.',
     locationPlaceholder: '[Location Placeholder — Client Asset Pending]',
     scopePlaceholder: '[Turnkey Interior Solution — Sample Scope]',
-    image: BRAND.heroImage,
+    image: '/assets/gallery/dscf8361.jpg',
     imageAlt: 'Sample turnkey cafeteria and break-out interior with modular ceiling grid, warm wood flooring, glass office partitions, and yellow accent seating',
     summary:
       'A bright, high-capacity collaborative dining and informal meeting zone seamlessly connected to glass-partitioned workspace bays.',
@@ -320,12 +325,12 @@ export const PROJECTS: ProjectItem[] = [
     id: 'sample-lounge-pantry',
     slug: 'sample-collaborative-pantry-lounge',
     title: 'Timber-Batten Lounge & Pantry',
-    category: 'Residential',
+    category: 'Lounge & Millwork',
     isSample: true,
     sampleNotice: 'Sample Showcase — Client visual provided; project details are illustrative placeholders until client metadata is supplied.',
     locationPlaceholder: '[Location Placeholder — Client Asset Pending]',
-    scopePlaceholder: '[Bespoke Lounge / Residential-Grade Joinery — Sample Scope]',
-    image: BRAND.loungeImage,
+    scopePlaceholder: '[Bespoke Lounge & Custom Millwork — Sample Scope]',
+    image: '/assets/gallery/dscf8383.jpg',
     imageAlt: 'Sample architectural lounge interior with timber batten ceiling, recessed artwork niche, white waterfall counter, and vivid accent walls',
     summary:
       'Tactile wood-plank feature wall with an illuminated recessed art niche, timber ceiling battens, and a monolithic crisp white counter.',
@@ -338,38 +343,38 @@ export const PROJECTS: ProjectItem[] = [
       'High-contrast architectural accent panels and coordinated stool seating',
     ],
     specifications: [
-      { label: 'Category', value: 'Residential / Bespoke Lounge Sample' },
+      { label: 'Category', value: 'Lounge & Millwork Sample' },
       { label: 'Asset Status', value: 'Supplied Client Interior Visual (Sample Entry)' },
       { label: 'Floor Area', value: '[Area Placeholder — To Be Supplied]' },
       { label: 'Delivery Scope', value: 'Concept, Custom Millwork & Installation' },
     ],
   },
   {
-    id: 'sample-lab-concept',
-    slug: 'sample-specialized-laboratory-concept',
-    title: 'Specialized Laboratory Environment',
-    category: 'Laboratory',
+    id: 'sample-technical-bays',
+    slug: 'sample-partitioned-technical-bays',
+    title: 'Partitioned Work Bays & Exposed MEP Suite',
+    category: 'Technical Suites',
     isSample: true,
-    sampleNotice: 'Sample Placeholder — Replace with verified TRUCRAFT INTERIOR laboratory photography and project specifications when supplied.',
+    sampleNotice: 'Sample Showcase — Client visual provided; project details are illustrative placeholders until client metadata is supplied.',
     locationPlaceholder: '[Location Placeholder — Client Asset Pending]',
-    scopePlaceholder: '[Laboratory Setup & Specialized Interiors — Sample Framework]',
-    image: BRAND.aboutImage,
-    imageAlt: 'Representative bright technical interior layout illustrating structured ceiling utilities and disciplined spatial zoning (Sample Placeholder)',
+    scopePlaceholder: '[Partitioned Workstations & Exposed MEP Fit-Out — Sample Scope]',
+    image: '/assets/gallery/dscf1106.jpg',
+    imageAlt: 'Partitioned workstation bays featuring ribbed glass dividers, suspended linear LEDs, exposed HVAC ducting, and glass writing board',
     summary:
-      'Illustrative project framework showcasing TRUCRAFT INTERIOR’s capability in structured utility routing, clean architectural surfaces, and precision laboratory zoning.',
+      'Focused workstation bays pairing ribbed fluted-glass desk partitions, suspended linear LED lighting, exposed HVAC ducting, and a wall-mounted glass whiteboard.',
     designNarrative:
-      'Note: Real laboratory photography and client specifications are pending supply. This sample entry outlines our standard laboratory interior architecture—prioritizing unobstructed service spines, controlled ventilation coordination, chemically resilient worktops, and strict ergonomic safety clearances.',
+      'Engineered for focused technical teams, this fit-out combines warm wood-and-panel modular desking with fluted privacy glass dividers, continuous linear pendant lighting, and cleanly finished exposed overhead HVAC ductwork alongside a seamless glass collaboration board.',
     executionHighlights: [
-      'Service spine layout for coordinated power, data, and utility drops',
-      'Cleanable, seamless architectural wall and floor finishes',
-      'Dedicated instrumentation benches and calibrated task lighting',
-      'Clear safety egress aisles and emergency station zoning',
+      'Ribbed fluted-glass desk partitions balancing privacy and daylight',
+      'Exposed overhead HVAC ductwork finished to match the warm neutral soffit',
+      'Suspended linear LED luminaires aligned directly above work bays',
+      'Full-width glass writing wall with wood-clad wainscoting trim',
     ],
     specifications: [
-      { label: 'Category', value: 'Laboratory' },
-      { label: 'Asset Status', value: 'Sample Framework Placeholder (Awaiting Lab Photos)' },
+      { label: 'Category', value: 'Technical Suites' },
+      { label: 'Asset Status', value: 'Supplied Client Interior Visual (Sample Entry)' },
       { label: 'Floor Area', value: '[Area Placeholder — To Be Supplied]' },
-      { label: 'Delivery Scope', value: 'Specialized Planning, MEP & Fit-Out' },
+      { label: 'Delivery Scope', value: 'Partitioning, MEP Coordination & Fit-Out' },
     ],
   },
 ];

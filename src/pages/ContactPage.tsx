@@ -315,8 +315,8 @@ export function ContactPage() {
                         <div className="grid gap-2.5 sm:grid-cols-2">
                           {[
                             'Corporate & IT',
-                            'Laboratory & Specialized',
-                            'Residential Interiors',
+                            'Glass Partitions & Acoustic Cabins',
+                            'Custom Millwork & Huddle Rooms',
                             'Turnkey Full Project',
                           ].map((opt) => (
                             <label

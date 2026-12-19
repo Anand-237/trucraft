@@ -76,10 +76,10 @@ export function AboutPage() {
           <div className="lg:col-span-5 relative">
             <div className="mx-auto max-w-md rounded-[32px] border border-[#8CCCEB]/65 bg-white p-3.5 shadow-[0_20px_50px_-18px_rgba(23,23,23,0.12)]">
               <ImageReveal
-                src={BRAND.heroImage}
-                alt="Bright modern corporate cafeteria and break-out workspace crafted with warm flooring, modular ceilings, and glass partitions"
+                src={BRAND.aboutPageHeroImage}
+                alt="Executive conference suite with dark navy fluted acoustic paneling, warm oak feature niche, and ergonomic seating"
                 priority
-                className="aspect-[4/4.1] rounded-[22px]"
+                className="aspect-[4/3] rounded-[22px]"
               />
               <div className="mt-3 rounded-xl bg-[#EFF8FD] px-4 py-3 text-center space-y-1">
                 <p className="font-[family-name:var(--font-display)] text-xs font-extrabold tracking-[0.04em] text-[#171717]">
@@ -100,7 +100,7 @@ export function AboutPage() {
           <div className="lg:col-span-6">
             <ImageReveal
               src={BRAND.loungeImage}
-              alt="Custom timber batten ceiling, wood-clad feature wall, and clean monolithic counter crafted in a contemporary lounge space"
+              alt="Glass-enclosed executive boardroom with geometric acoustic wall art, square LED ceiling frames, and adjacent open workspace"
               className="aspect-[4/3] rounded-[28px] border border-[#8CCCEB]/60 shadow-md"
               badge="DETAIL & MATERIALITY"
             />
