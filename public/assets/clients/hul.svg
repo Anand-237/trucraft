@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 60" role="img" aria-label="Hindustan Unilever Limited logo">
+  <g transform="translate(8, 10)">
+    <path d="M7 4v17c0 8.5 5.5 14 14 14s14-5.5 14-14V4h-6.5v17c0 4.8-3 8-7.5 8s-7.5-3.2-7.5-8V4H7z" fill="#1F36C7"/>
+    <circle cx="10.2" cy="8.5" r="1.8" fill="#60A5FA"/>
+    <circle cx="31.8" cy="8.5" r="1.8" fill="#60A5FA"/>
+    <circle cx="21" cy="31.5" r="1.8" fill="#93C5FD"/>
+  </g>
+  <text x="52" y="36" font-family="Georgia, 'Times New Roman', serif" font-size="18.5" font-weight="700" font-style="italic" letter-spacing="-0.2" fill="#1F36C7">Hindustan Unilever Limited</text>
+</svg>

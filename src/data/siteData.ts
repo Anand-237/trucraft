@@ -90,16 +90,19 @@ export const BRAND = {
   loungeImage: '/assets/gallery/dscf9297.jpg',
   ctaVignetteImage: '/assets/gallery/dscf8582.jpg',
   contactPlaceholders: {
-    address: '[Client Office Address Placeholder — City, State, PIN]',
-    phone: '[+91 00000 00000 — Replace with Client Number]',
-    whatsappNumber: '', // Empty until supplied; UI opens interactive WhatsApp prep modal or placeholder notice
-    whatsappDisplay: '[WhatsApp Business Number — Placeholder]',
-    email: '[info@trucraft-placeholder.example — Replace with Official Email]',
-    hours: '[Monday – Saturday | Hours Placeholder]',
+    address: '1st Floor, No, D9. C.M.D.A. Truck Terminal Complex, Ponniamman medu, Madhavaram, Chennai- 110',
+    contactName: 'Rajibalochan Swain',
+    phone: '098843 49299',
+    phoneHref: 'tel:+919884349299',
+    whatsappNumber: '919884349299',
+    whatsappDisplay: '098843 49299',
+    email: 'janiram86@gmail.com',
+    emailHref: 'mailto:janiram86@gmail.com',
+    hours: 'Monday – Saturday | 9:30 AM – 6:30 PM',
     socials: [
-      { name: 'LinkedIn', handle: '[Client LinkedIn URL Placeholder]', url: '#contact-social-placeholder' },
-      { name: 'Instagram', handle: '[Client Instagram URL Placeholder]', url: '#contact-social-placeholder' },
-      { name: 'YouTube', handle: '[Client YouTube URL Placeholder]', url: '#contact-social-placeholder' },
+      { name: 'LinkedIn', handle: 'TRUCRAFT INTERIOR LinkedIn', url: '#contact-social-placeholder' },
+      { name: 'Instagram', handle: 'TRUCRAFT INTERIOR Instagram', url: '#contact-social-placeholder' },
+      { name: 'YouTube', handle: 'TRUCRAFT INTERIOR YouTube', url: '#contact-social-placeholder' },
     ],
   },
 };
@@ -171,88 +174,88 @@ export const SERVICES: ServiceItem[] = [
     environments: ['IT & Software Campuses', 'Corporate Headquarters', 'R&D Hubs', 'Co-Working Floors'],
   },
   {
-    id: 'acoustic-cabins',
-    slug: 'glass-partitions-and-acoustic-cabins',
+    id: 'specialized-laboratory',
+    slug: 'specialized-laboratory',
     index: '03',
-    title: 'Glass Partitions & Acoustic Cabins',
-    shortTitle: 'Acoustic Cabins',
-    subtitle: 'Framed Glass Enclosures & Climate-Controlled Focus Suites',
+    title: 'Specialized Laboratory',
+    shortTitle: 'Specialized Laboratory',
+    subtitle: 'Precision Technical & Clean Environments Built for Rigor',
     summary:
-      'Precision-engineered glass partitions, frosted privacy panels, circular architectural luminaires, and dedicated climate zoning for quiet executive suites.',
+      'Purpose-engineered laboratory and technical spaces integrating cleanable surfaces, controlled utilities, ventilation, and disciplined safety workflows.',
     description:
-      'Modern offices require acoustic privacy without sacrificing daylight or visual openness. TRUCRAFT INTERIOR builds crisp black-framed glass enclosures, frosted privacy glazing, integrated overhead luminaires, and quiet climate-controlled cabins engineered for leadership offices and focused meetings.',
+      'Specialized laboratory environments demand exact tolerances, cleanability, and reliable utility distribution. TRUCRAFT INTERIOR approaches laboratory fit-outs with methodical engineering discipline—coordinating clean partitions, lighting lux levels, specialized surfaces, HVAC interfaces, and safety zones.',
     image: '/assets/gallery/dscf0928.jpg',
-    imageAlt: 'Crisp white glass-partitioned executive cabin with circular overhead luminaire, frosted glass wall, and ergonomic seating',
+    imageAlt: 'Crisp white glass-partitioned technical suite with circular overhead luminaire, clean sealed surfaces, and climate control',
     accentColor: '#A60000',
     highlights: [
-      'Full-height acoustic toughened glass partitions with slim dark mullions',
-      'Frosted architectural privacy films and precision hardware alignment',
-      'Integrated circular LED luminaires and dedicated split/cassette HVAC zoning',
-      'Clean monolithic flooring and seamless perimeter acoustic sealing',
+      'Task-specific zoning for wet labs, dry instrumentation, and clean areas',
+      'Coordinated service spines for power, data, compressed air, and exhaust',
+      'Chemical-resistant, low-particulate, and easy-to-sanitize surface specs',
+      'Strict adherence to safety clearances, egress, and workflow ergonomics',
     ],
     deliverables: [
-      { phase: 'Partition & Acoustic Layout', detail: 'Cabin zoning, door swing clearance, and acoustic rating specification.' },
-      { phase: 'Glazing & Lighting Integration', detail: 'Toughened glass panels, privacy films, and glare-free ceiling lighting.' },
-      { phase: 'Precision Installation', detail: 'Plumb framing, concealed tracks, and HVAC commissioning.' },
-      { phase: 'Verification & Handover', detail: 'Door alignment checks, acoustic seal inspection, and handover walkthrough.' },
+      { phase: 'Technical Requirements Mapping', detail: 'Equipment load schedules, utility matrices, and containment zoning.' },
+      { phase: 'MEP & Utility Coordination', detail: 'Dedicated service routing, filtration interfaces, and lighting lux planning.' },
+      { phase: 'Specialized Installation', detail: 'Precision benching, seamless vinyl/epoxy flooring, and sealed partitions.' },
+      { phase: 'Verification & Handover', detail: 'Utility integrity checks, safety signage, and maintenance manuals.' },
     ],
-    environments: ['Executive Cabins', 'Glass Meeting Rooms', 'Quiet Focus Suites', 'Private Consultation Pods'],
+    environments: ['Testing & Quality Labs', 'Clean Technical Rooms', 'Diagnostic Centers', 'R&D Instrumentation Suites'],
   },
   {
-    id: 'custom-millwork',
-    slug: 'custom-millwork-and-huddle-rooms',
+    id: 'commercial-spaces',
+    slug: 'commercial-spaces',
     index: '04',
-    title: 'Custom Millwork & Collaborative Huddle Rooms',
-    shortTitle: 'Millwork & Huddle Rooms',
-    subtitle: 'Bespoke Joinery, Backlit Shelving & Acoustic Wall Systems',
+    title: 'Commercial Spaces',
+    shortTitle: 'Commercial Spaces',
+    subtitle: 'High-Impact Workplaces, Boardrooms & Client-Facing Hubs',
     summary:
-      'Warm architectural woodwork, illuminated display shelving, upholstered acoustic wall panels, and power-ready huddle suites crafted to exact tolerances.',
+      'Functional commercial interiors uniting acoustic boardrooms, glass enclosures, collaborative zones, and brand-aligned architectural finishes.',
     description:
-      'Thoughtful joinery and tactile acoustic wall treatments transform small team rooms into inviting, distraction-free collaboration hubs. Our millwork team fabricates and installs custom wood wall cladding, backlit display niches, concealed base cabinetry, and fabric acoustic paneling.',
-    image: '/assets/gallery/dscf8525.jpg',
-    imageAlt: 'Warm oak cabinetry with backlit display shelving, grey acoustic wall panels, and power-ready huddle table',
-    accentColor: '#F5CE22',
-    highlights: [
-      'Custom wood wall paneling with backlit display shelving and storage cabinetry',
-      'Upholstered fabric acoustic panels with integrated power and data outlets',
-      'Perforated acoustic ceiling tiles and coordinated biophilic accents',
-      'Factory-finished joinery tolerances for crisp edge alignment',
-    ],
-    deliverables: [
-      { phase: 'Joinery & Spatial Study', detail: 'Millwork shop drawings, storage elevations, and lighting integration.' },
-      { phase: 'Material & Finish Board', detail: 'Curated wood laminates, acoustic fabrics, hardware, and LED profiles.' },
-      { phase: 'Precision Craftsmanship', detail: 'Factory-finished woodwork, concealed wiring, and acoustic wall fitting.' },
-      { phase: 'White-Glove Handover', detail: 'Hardware alignment, lighting checks, and ready-to-use presentation.' },
-    ],
-    environments: ['Huddle & Team Rooms', 'Executive Lounges', 'Custom Storage Walls', 'Acoustic Feature Suites'],
-  },
-  {
-    id: 'quality-delivery',
-    slug: 'quality-commitment-and-on-time-delivery',
-    index: '05',
-    title: 'Quality, Commitment & On-Time Delivery',
-    shortTitle: 'Quality & Delivery',
-    subtitle: 'Disciplined Project Governance & Execution Assurance',
-    summary:
-      'Structured quality assurance, transparent cost control, milestone tracking, and reliable project handover across every engagement.',
-    description:
-      'Great design only succeeds when executed with discipline. Quality, Commitment & On-Time Delivery is both a core pillar and a dedicated service promise at TRUCRAFT INTERIOR—anchored by proactive procurement scheduling, multi-stage site audits, and clear client reporting.',
+      'From executive boardrooms and client briefing lounges to multi-zone retail and institutional spaces, TRUCRAFT INTERIOR designs and executes commercial environments built for heavy daily traffic, acoustic comfort, and lasting visual authority.',
     image: '/assets/gallery/dscf0201.jpg',
-    imageAlt: 'Executive boardroom featuring suspended rectangular LED lighting, frosted glass partitions, and precision finishing',
+    imageAlt: 'Commercial boardroom and glass-partitioned office featuring suspended linear LED lighting and ergonomic seating',
     accentColor: '#8CCCEB',
     highlights: [
-      'Milestone-driven project schedules with proactive critical-path tracking',
-      'Multi-point material and workmanship checklists before closure',
-      'Transparent cost governance with documented change-management protocols',
-      'Dedicated post-handover support and structured snag closure',
+      'Full-height acoustic glass partitions, conference rooms, and briefing suites',
+      'Integrated suspended architectural lighting and zoned HVAC distribution',
+      'High-durability commercial flooring, ceiling grids, and custom wall treatments',
+      'Disciplined execution timelines aligned with commercial lease handovers',
     ],
     deliverables: [
-      { phase: 'Baseline Schedule & BOQ', detail: 'Clear timeline milestones, procurement lead-time locks, and cost transparency.' },
-      { phase: 'Weekly Progress Governance', detail: 'Visual site updates, quality audit logs, and risk mitigation.' },
-      { phase: 'Pre-Handover Snag Audit', detail: 'Line-by-line inspection of finishes, MEP points, and hardware.' },
-      { phase: 'Committed Handover', detail: 'On-schedule key transfer with complete documentation.' },
+      { phase: 'Commercial Space Planning', detail: 'Circulation flow, occupancy zoning, and brand-aligned concept boards.' },
+      { phase: 'MEP & Acoustic Engineering', detail: 'Sound attenuation, linear lighting layouts, and HVAC balancing.' },
+      { phase: 'Turnkey Fit-Out Execution', detail: 'Glazing, partitions, flooring, ceiling systems, and custom joinery.' },
+      { phase: 'Commissioning & Handover', detail: 'Final snag closure, safety compliance, and ready-to-operate delivery.' },
     ],
-    environments: ['Fast-Track Fit-Outs', 'Multi-Site Rollouts', 'Phased Renovations', 'Critical-Timeline Handovers'],
+    environments: ['Executive Boardrooms', 'Business Centers', 'Showrooms & Lounges', 'Multi-Tenant Commercial Floors'],
+  },
+  {
+    id: 'residential',
+    slug: 'residential',
+    index: '05',
+    title: 'Residential',
+    shortTitle: 'Residential',
+    subtitle: 'Refined Living Spaces Tailored to Everyday Comfort',
+    summary:
+      'Thoughtfully crafted residential interiors combining warm architectural woodwork, bespoke joinery, layered lighting, and intelligent spatial storage.',
+    description:
+      'A home should balance timeless visual calm with effortless daily functionality. Our residential practice designs and executes bespoke living rooms, modular kitchens, serene bedrooms, and custom storage walls—crafted with meticulous attention to joinery tolerances, lighting warmth, and material longevity.',
+    image: '/assets/gallery/dscf8525.jpg',
+    imageAlt: 'Warm oak custom shelving with backlit display niches, tactile wall panels, and tailored residential-grade joinery',
+    accentColor: '#F5CE22',
+    highlights: [
+      'Bespoke modular kitchens, wardrobes, and illuminated wood display niches',
+      'Layered ambient, task, and accent lighting scenes',
+      'Material curation balancing aesthetics, durability, and maintenance ease',
+      'Clean execution schedules respectful of residential communities',
+    ],
+    deliverables: [
+      { phase: 'Lifestyle & Spatial Study', detail: 'Family workflow mapping, storage planning, and daylight optimization.' },
+      { phase: 'Material & Finish Board', detail: 'Curated veneers, stones, fabrics, hardware, and lighting fixtures.' },
+      { phase: 'Precision Craftsmanship', detail: 'Factory-precision woodwork, stone cladding, and paint finishing.' },
+      { phase: 'White-Glove Handover', detail: 'Deep cleaning, hardware alignment, and move-in ready presentation.' },
+    ],
+    environments: ['Apartments & Penthouses', 'Independent Villas', 'Executive Residences', 'Private Home Studios'],
   },
 ];
 
@@ -504,4 +507,172 @@ export const TESTIMONIAL_PLACEHOLDERS: TestimonialPlaceholder[] = [
     notice: 'Placeholder Content — Awaiting Verified Client Review',
   },
 ];
+
+export interface ManagingDirectorProfile {
+  eyebrow: string;
+  fullName: string;
+  designation: string;
+  qualification: string;
+  experienceValue: string;
+  experienceLabel: string;
+  credentialsLine: string;
+  phoneDisplay: string;
+  phoneHref: string;
+  whatsappHref: string;
+  email: string;
+  emailHref: string;
+  photoSrc: string;
+  photoAlt: string;
+  biography: string[];
+  areasOfExpertise: string[];
+  experienceHighlights: {
+    title: string;
+    subtitle: string;
+  }[];
+}
+
+export const MANAGING_DIRECTOR_PROFILE: ManagingDirectorProfile = {
+  eyebrow: 'LEADERSHIP',
+  fullName: 'Janakiraman V',
+  designation: 'Managing Director',
+  qualification: 'MBA',
+  experienceValue: '16+ Years',
+  experienceLabel: 'of Experience',
+  credentialsLine: 'MBA | 16+ Years of Experience',
+  phoneDisplay: '+91 87545 58713',
+  phoneHref: 'tel:+918754558713',
+  whatsappHref: 'https://wa.me/918754558713',
+  email: 'janiram86@gmail.com',
+  emailHref: 'mailto:janiram86@gmail.com',
+  photoSrc: '/assets/managing-director-janakiraman-v.jpg',
+  photoAlt:
+    'Portrait of Janakiraman V, Managing Director at TRUCRAFT INTERIOR PRIVATE LIMITED',
+  biography: [
+    'Janakiraman V is a dynamic business leader and MBA graduate with over 16 years of professional experience in procurement, operations management, strategic sourcing, and business process excellence.',
+    'With a strong foundation in commercial management, vendor partnerships, cost optimization, and operational governance, he brings a strategic and results-oriented approach to business leadership.',
+    'As Managing Director, he oversees business strategy, operational performance, procurement excellence, and organizational growth, ensuring that every project is delivered with a commitment to quality, efficiency, transparency, and customer satisfaction.',
+    'His vision is to build a future-ready organization recognized for delivering innovative interior solutions, reliable turnkey execution, and lasting value to clients.',
+  ],
+  areasOfExpertise: [
+    'Procurement Management',
+    'Operations Management',
+    'Strategic Sourcing',
+    'Business Process Excellence',
+    'Commercial Management',
+    'Vendor Partnerships',
+    'Cost Optimization',
+    'Operational Governance',
+  ],
+  experienceHighlights: [
+    { title: '16+ Years', subtitle: 'Professional Experience' },
+    { title: 'MBA', subtitle: 'Academic Qualification' },
+    { title: 'Strategic Sourcing', subtitle: 'Business Expertise' },
+    { title: 'Procurement', subtitle: 'Commercial Excellence' },
+    { title: 'Operations', subtitle: 'Organizational Management' },
+  ],
+};
+
+export interface DirectorProfile {
+  eyebrow: string;
+  headingPrefix: string;
+  headingHighlight: string;
+  fullName: string;
+  designation: string;
+  experienceValue: string;
+  experienceLabel: string;
+  phoneDisplay: string;
+  phoneHref: string;
+  whatsappHref: string;
+  photoSrc: string;
+  photoAlt: string;
+  biography: string[];
+  areasOfExpertise: {
+    title: string;
+    description: string;
+  }[];
+  experienceHighlights: {
+    title: string;
+    subtitle: string;
+  }[];
+  clientsHeading: string;
+  clients: {
+    name: string;
+    logoSrc: string;
+  }[];
+}
+
+export const DIRECTOR_PROFILE: DirectorProfile = {
+  eyebrow: 'LEADERSHIP',
+  headingPrefix: 'Meet Our',
+  headingHighlight: 'Director',
+  fullName: 'Rajibalochan Swain',
+  designation: 'Director – Interior Solutions & Turnkey Projects',
+  experienceValue: '20+ Years',
+  experienceLabel: 'of Experience',
+  phoneDisplay: '+91 98843 49299',
+  phoneHref: 'tel:+919884349299',
+  whatsappHref: 'https://wa.me/919884349299',
+  photoSrc: '/assets/director-rajibalochan-swain.jpg',
+  photoAlt:
+    'Portrait of Rajibalochan Swain, Director – Interior Solutions & Turnkey Projects at TRUCRAFT INTERIOR PRIVATE LIMITED',
+  biography: [
+    'With over 20 years of industry experience, Rajibalochan Swain brings extensive expertise in delivering comprehensive interior solutions and turnkey projects across corporate, commercial, industrial, laboratory, and institutional sectors.',
+    'Having managed projects for prestigious clients including Cognizant, HUL, Vestas, Kawasaki, SRM, and Kiwani Labs, the Director possesses a strong track record in project planning, design coordination, execution management, and delivering quality-driven solutions.',
+    'Combining technical expertise with strategic leadership, the Director is committed to transforming spaces through innovative design, efficient execution, and uncompromising quality, ensuring every project delivers exceptional value and client satisfaction.',
+  ],
+  areasOfExpertise: [
+    {
+      title: 'Turnkey Project Management',
+      description:
+        'End-to-end project delivery, from conceptualization and design coordination to execution and handover.',
+    },
+    {
+      title: 'Corporate & Commercial Interiors',
+      description:
+        'Expertise in creating functional, modern, and efficient workspaces.',
+    },
+    {
+      title: 'Industrial & Institutional Projects',
+      description:
+        'Experience handling specialized interior requirements for manufacturing facilities, laboratories, and educational institutions.',
+    },
+    {
+      title: 'Design & Build Solutions',
+      description:
+        'Integrating innovative design concepts with practical construction methodologies.',
+    },
+    {
+      title: 'Project Planning & Execution',
+      description:
+        'Managing budgets, timelines, resources, contractors, and quality standards.',
+    },
+    {
+      title: 'Client Relationship Management',
+      description:
+        'Building long-term relationships through transparent communication and reliable project delivery.',
+    },
+    {
+      title: 'Vendor & Contractor Management',
+      description:
+        'Coordinating multidisciplinary teams to ensure seamless project execution.',
+    },
+  ],
+  experienceHighlights: [
+    { title: '20+ Years', subtitle: 'Industry Experience' },
+    { title: 'Corporate', subtitle: 'Interior Solutions' },
+    { title: 'Industrial', subtitle: 'Specialized Projects' },
+    { title: 'Laboratory', subtitle: 'Technical Interiors' },
+    { title: 'Turnkey', subtitle: 'End-to-End Execution' },
+  ],
+  clientsHeading: 'Trusted by Leading Organizations',
+  clients: [
+    { name: 'Cognizant', logoSrc: '/assets/clients/cognizant.svg?v=3' },
+    { name: 'HUL', logoSrc: '/assets/clients/hul.svg?v=3' },
+    { name: 'Vestas', logoSrc: '/assets/clients/vestas.svg?v=3' },
+    { name: 'Kawasaki', logoSrc: '/assets/clients/kawasaki.svg?v=3' },
+    { name: 'SRM', logoSrc: '/assets/clients/srm.svg?v=4' },
+    { name: 'Kiwani Labs', logoSrc: '/assets/clients/kiwani-labs.svg?v=3' },
+  ],
+};
+
 

@@ -93,7 +93,10 @@
 
 /* Reduced motion adjustments */
 @media (prefers-reduced-motion: reduce) {
-  .tc-float-slow {
+  .tc-float-slow,
+  .tc-ecosystem-marquee,
+  .tc-mipl-marquee-left,
+  .tc-mipl-marquee-right {
     animation: none !important;
   }
 }
@@ -110,5 +113,53 @@
 .tc-float-slow {
   @media (prefers-reduced-motion: no-preference) {
     animation: tc-float 7s ease-in-out infinite;
+  }
+}
+
+@keyframes tc-ecosystem-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tc-ecosystem-marquee {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: tc-ecosystem-marquee 38s linear infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes tc-mipl-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes tc-mipl-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.tc-mipl-marquee-left {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: tc-mipl-left 26s linear infinite;
+    will-change: transform;
+  }
+}
+
+.tc-mipl-marquee-right {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: tc-mipl-right 26s linear infinite;
+    will-change: transform;
   }
 }

@@ -1,14 +1,17 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, CheckCircle2, Info } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, CheckCircle2, Columns2, Info } from 'lucide-react';
 import { PROJECTS } from '../data/siteData';
 import { PageTransition } from '../components/common/PageTransition';
 import { ImageReveal } from '../components/common/ImageReveal';
 import { KineticHeading } from '../components/common/KineticHeading';
 import { MagneticButton } from '../components/common/MagneticButton';
+import { ProjectWalkthroughModal } from '../components/common/ProjectWalkthroughModal';
 import { ContactCTASection } from '../components/home/ContactCTASection';
 
 export function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
+  const [walkthroughOpen, setWalkthroughOpen] = useState(false);
   const project = PROJECTS.find((p) => p.slug === slug) ?? PROJECTS[0];
   const related = PROJECTS.filter((p) => p.id !== project.id).slice(0, 2);
 
@@ -43,9 +46,15 @@ export function ProjectDetailPage() {
               className="max-w-4xl text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[#171717] sm:text-4xl lg:text-5xl"
             />
 
-            <div className="inline-flex items-start gap-2.5 rounded-2xl border border-[#8CCCEB]/65 bg-white px-4 py-3 text-xs text-[#4A5568]">
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#A60000]" aria-hidden="true" />
-              <span>{project.sampleNotice}</span>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-start gap-2.5 rounded-2xl border border-[#8CCCEB]/65 bg-white px-4 py-3 text-xs text-[#4A5568]">
+                <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#A60000]" aria-hidden="true" />
+                <span>{project.sampleNotice}</span>
+              </div>
+              <MagneticButton onClick={() => setWalkthroughOpen(true)} variant="secondary">
+                <Columns2 className="h-4 w-4" aria-hidden="true" />
+                <span>Blueprint &amp; Walkthrough View</span>
+              </MagneticButton>
             </div>
           </div>
 
@@ -60,6 +69,12 @@ export function ProjectDetailPage() {
           </div>
         </div>
       </section>
+
+      <ProjectWalkthroughModal
+        open={walkthroughOpen}
+        onClose={() => setWalkthroughOpen(false)}
+        initialProjectId={project.id}
+      />
 
       <section className="bg-white py-16 sm:py-20">
         <div className="grid w-full gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8 xl:px-12 2xl:px-16">

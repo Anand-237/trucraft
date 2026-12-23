@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" role="img" aria-label="Kiwani Labs logo">
+  <g transform="translate(14, 12)">
+    <polygon points="18,1 33,9.5 33,26.5 18,35 3,26.5 3,9.5" fill="#0F766E"/>
+    <path d="M15 9h6v5l5 9.5a2 2 0 0 1-1.7 3H11.7a2 2 0 0 1-1.7-3L15 14V9z" fill="#ffffff"/>
+    <path d="M12.5 21h11l1.4 2.6a1 1 0 0 1-.9 1.4H12a1 1 0 0 1-.9-1.4L12.5 21z" fill="#14B8A6"/>
+  </g>
+  <text x="56" y="33" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="-0.3" fill="#1E293B">Kiwani</text>
+  <text x="56" y="47" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="2.4" fill="#0F766E">LABS</text>
+</svg>

@@ -1,11 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { BRAND } from '../../data/siteData';
 import { BrandLogo } from '../common/BrandLogo';
-import { ImageReveal } from '../common/ImageReveal';
 import { KineticHeading } from '../common/KineticHeading';
 import { KINETIC_EASE } from '../../utils/kinetic';
 import { MagneticButton } from '../common/MagneticButton';
@@ -13,11 +12,39 @@ import { TiltCard } from '../common/TiltCard';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const HERO_SLIDES = [
+  {
+    src: BRAND.heroShowcaseImage,
+    alt: 'Curved glass executive collaboration hub beneath floating acoustic ceiling clouds and warm terracotta soffit crafted by TRUCRAFT INTERIOR',
+    label: 'Executive Collaboration Hub',
+  },
+  {
+    src: BRAND.heroImage,
+    alt: 'Glass-enclosed conference room with geometric acoustic wall art and open workplace beyond',
+    label: 'Acoustic Boardroom Suite',
+  },
+  {
+    src: '/assets/gallery/dscf0908.jpg',
+    alt: 'Daylight-filled corporate interior with vertical timber louvers, suspended drum pendants, and ergonomic workstations',
+    label: 'Daylight IT & Office Floor',
+  },
+];
+
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const bgParallaxRef = useRef<HTMLDivElement>(null);
   const prefersReduced = useReducedMotion();
   const shouldAnimate = !prefersReduced;
+  const [slideIdx, setSlideIdx] = useState(0);
+  const [isSlidePaused, setIsSlidePaused] = useState(false);
+
+  useEffect(() => {
+    if (prefersReduced || isSlidePaused) return;
+    const id = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5200);
+    return () => window.clearInterval(id);
+  }, [prefersReduced, isSlidePaused]);
 
   useEffect(() => {
     if (prefersReduced) return;
@@ -39,7 +66,7 @@ export function HeroSection() {
     return () => ctx.revert();
   }, [prefersReduced]);
 
-  const categories = ['Residential', 'Corporate', 'IT Campuses', 'Specialized Laboratories'];
+  const categories = ['IT Campuses', 'Corporate', 'Specialized Laboratories', 'Residential'];
 
   return (
     <section
@@ -49,15 +76,19 @@ export function HeroSection() {
       {/* Supplied Interior Background Visual with Bright Architectural Light Veil */}
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <div ref={bgParallaxRef} className="h-full w-full will-change-transform">
-          <motion.img
-            src={BRAND.heroImage}
-            alt=""
-            fetchPriority="high"
-            initial={prefersReduced ? { opacity: 1 } : { scale: 1.09, opacity: 0.25 }}
-            animate={{ scale: 1.01, opacity: 1 }}
-            transition={{ duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
-            className="h-full w-full object-cover object-center will-change-transform"
-          />
+          <AnimatePresence initial={false} mode="sync">
+            <motion.img
+              key={HERO_SLIDES[slideIdx].src}
+              src={HERO_SLIDES[slideIdx].src}
+              alt=""
+              fetchPriority="high"
+              initial={prefersReduced ? { opacity: 1 } : { scale: 1.07, opacity: 0 }}
+              animate={{ scale: 1.01, opacity: 1 }}
+              exit={prefersReduced ? { opacity: 0 } : { opacity: 0 }}
+              transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute inset-0 h-full w-full object-cover object-center will-change-transform"
+            />
+          </AnimatePresence>
         </div>
         {/* Luminous Bright Architectural Wash preserving clear interior depth on the right */}
         <div className="absolute inset-0 bg-gradient-to-r from-white via-white/92 to-white/55 lg:via-white/88 lg:to-[#BFE5FA]/28" />
@@ -190,18 +221,54 @@ export function HeroSection() {
           initial={shouldAnimate ? { opacity: 0, y: 24 } : false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: shouldAnimate ? 0.3 : 0, ease: KINETIC_EASE }}
+          onMouseEnter={() => setIsSlidePaused(true)}
+          onMouseLeave={() => setIsSlidePaused(false)}
           className="relative pb-4 sm:pb-0 lg:col-span-5"
         >
           <TiltCard
             maxTilt={4}
             className="relative mx-auto w-full max-w-xl xl:max-w-2xl rounded-[28px] border border-[#8CCCEB]/60 bg-white/95 p-3 shadow-[0_22px_54px_-18px_rgba(23,23,23,0.12)] backdrop-blur-md"
           >
-            <ImageReveal
-              src={BRAND.heroShowcaseImage}
-              alt="Curved glass executive collaboration hub beneath floating acoustic ceiling clouds and warm terracotta soffit crafted by TRUCRAFT INTERIOR"
-              priority
-              className="aspect-[4/3] sm:max-h-[54vh] rounded-[22px]"
-            />
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-[#EFF8FD] sm:max-h-[54vh]">
+              <AnimatePresence mode="sync">
+                <motion.img
+                  key={HERO_SLIDES[slideIdx].src}
+                  src={HERO_SLIDES[slideIdx].src}
+                  alt={HERO_SLIDES[slideIdx].alt}
+                  fetchPriority="high"
+                  initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 1.06 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0 }}
+                  transition={{ duration: 1.15, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0 h-full w-full object-cover will-change-transform"
+                />
+              </AnimatePresence>
+
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#171717]/40 via-[#171717]/10 to-transparent" />
+
+              <div className="absolute bottom-3 right-3 z-10 flex items-center gap-2 rounded-full border border-[#8CCCEB]/65 bg-white/92 px-3 py-1.5 shadow-xs backdrop-blur-md">
+                <span className="hidden font-mono text-[10px] font-semibold uppercase tracking-wider text-[#171717] sm:inline">
+                  {HERO_SLIDES[slideIdx].label}
+                </span>
+                <div className="flex items-center gap-1.5" role="tablist" aria-label="Hero showcase slides">
+                  {HERO_SLIDES.map((slide, idx) => (
+                    <button
+                      key={slide.src}
+                      type="button"
+                      role="tab"
+                      aria-selected={idx === slideIdx}
+                      aria-label={`Show ${slide.label}`}
+                      onClick={() => setSlideIdx(idx)}
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        idx === slideIdx
+                          ? 'w-5 bg-[#171717]'
+                          : 'w-2 bg-[#8CCCEB] hover:bg-[#171717]/60'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
           </TiltCard>
 
           {/* Subtle Overlapping Secondary Interior Photograph */}

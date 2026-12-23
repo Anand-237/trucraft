@@ -6,6 +6,7 @@ import { ImageReveal } from '../components/common/ImageReveal';
 import { KineticHeading } from '../components/common/KineticHeading';
 import { MagneticButton } from '../components/common/MagneticButton';
 import { ContactCTASection } from '../components/home/ContactCTASection';
+import { DirectorProfileSection } from '../components/about/DirectorProfileSection';
 
 const SECTORS = [
   {
@@ -42,8 +43,8 @@ export function AboutPage() {
       {/* Page Hero */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#EFF8FD] to-white pt-24 pb-12 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20">
         <div className="arch-grid-bg pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
-        <div className="relative grid w-full items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8 xl:px-12 2xl:px-16">
-          <div className="lg:col-span-7 space-y-6">
+        <div className="relative grid w-full items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-10 xl:gap-14 lg:px-8 xl:px-12 2xl:px-16">
+          <div className="lg:col-span-6 space-y-6">
             <span className="inline-flex items-center gap-2 rounded-full bg-[#DFF2FC] border border-[#8CCCEB]/65 px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#171717]">
               About Us
             </span>
@@ -73,8 +74,8 @@ export function AboutPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative">
-            <div className="mx-auto max-w-md rounded-[32px] border border-[#8CCCEB]/65 bg-white p-3.5 shadow-[0_20px_50px_-18px_rgba(23,23,23,0.12)]">
+          <div className="lg:col-span-6 relative">
+            <div className="mx-auto max-w-xl rounded-[32px] border border-[#8CCCEB]/65 bg-white p-3.5 shadow-[0_20px_50px_-18px_rgba(23,23,23,0.12)] sm:p-4">
               <ImageReveal
                 src={BRAND.aboutPageHeroImage}
                 alt="Executive conference suite with dark navy fluted acoustic paneling, warm oak feature niche, and ergonomic seating"
@@ -127,6 +128,9 @@ export function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Director's Profile */}
+      <DirectorProfileSection />
 
       {/* Environments We Serve */}
       <section className="bg-[#EFF8FD] py-14 sm:py-20 lg:py-24">

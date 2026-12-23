@@ -1,17 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Info } from 'lucide-react';
+import { ArrowUpRight, Columns2, Info } from 'lucide-react';
 import { PROJECT_CATEGORIES, PROJECTS, type ProjectCategory, type ProjectItem } from '../../data/siteData';
 import { KineticHeading } from '../common/KineticHeading';
 import { TiltCard } from '../common/TiltCard';
 import { MagneticButton } from '../common/MagneticButton';
+import { ProjectWalkthroughModal } from '../common/ProjectWalkthroughModal';
 
 const MARQUEE_SPEED_PX_PER_SEC = 55;
 const MANUAL_SCROLL_RESUME_DELAY_MS = 450;
 
 export function FeaturedProjectsSection() {
   const [activeCategory, setActiveCategory] = useState<'All' | ProjectCategory>('All');
+  const [walkthroughOpen, setWalkthroughOpen] = useState(false);
   const prefersReduced = useReducedMotion();
 
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -345,12 +347,26 @@ export function FeaturedProjectsSection() {
         </div>
       )}
 
-      <div className="mt-6 flex w-full justify-end px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16">
-        <MagneticButton to="/projects" variant="primary">
+      <div className="mt-6 flex w-full flex-col items-stretch justify-end gap-3 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8 xl:px-12 2xl:px-16">
+        <MagneticButton
+          onClick={() => setWalkthroughOpen(true)}
+          variant="outline"
+          className="w-full justify-center sm:w-auto"
+        >
+          <Columns2 className="h-4 w-4" aria-hidden="true" />
+          <span>Blueprint &amp; Walkthrough Reel</span>
+        </MagneticButton>
+        <MagneticButton to="/projects" variant="primary" className="w-full justify-center sm:w-auto">
           <span>View Full Portfolio</span>
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </MagneticButton>
       </div>
+
+      <ProjectWalkthroughModal
+        open={walkthroughOpen}
+        onClose={() => setWalkthroughOpen(false)}
+        initialProjectId={filtered[0]?.id}
+      />
     </section>
   );
 }

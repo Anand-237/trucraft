@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 60" role="img" aria-label="Vestas logo">
+  <g transform="translate(20, 12)">
+    <circle cx="18" cy="18" r="2.8" fill="#005BAC"/>
+    <path d="M18 15 L15.2 2 L20.8 2 Z" fill="#005BAC"/>
+    <path d="M20.5 19.5 L32 25.5 L29.2 30.2 Z" fill="#0077CC"/>
+    <path d="M15.5 19.5 L6.8 30.2 L4 25.5 Z" fill="#0077CC"/>
+  </g>
+  <text x="64" y="39" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.6" fill="#005BAC">Vestas.</text>
+</svg>

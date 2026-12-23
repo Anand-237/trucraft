@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" role="img" aria-label="Cognizant logo">
+  <g transform="translate(14, 12)">
+    <polygon points="18,2 34,18 18,34 2,18" fill="#0033A0"/>
+    <polygon points="18,2 34,18 18,18" fill="#00B5E2"/>
+    <polygon points="2,18 18,18 18,34" fill="#2F78C4"/>
+    <polygon points="10,18 18,10 26,18 18,26" fill="#ffffff"/>
+  </g>
+  <text x="58" y="38" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="25" font-weight="600" letter-spacing="-0.4" fill="#0033A0">Cognizant</text>
+</svg>

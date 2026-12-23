@@ -1,8 +1,16 @@
 import React, { useRef, useState } from 'react';
-import { CheckCircle2, ClipboardList, Send } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import { CheckCircle2, ClipboardList, Mail, MessageCircle, Send } from 'lucide-react';
 import { PageTransition } from '../components/common/PageTransition';
 import { KineticHeading } from '../components/common/KineticHeading';
 import { MagneticButton } from '../components/common/MagneticButton';
+import { DeliveryStatusBanner } from '../components/common/DeliveryStatusBanner';
+import {
+  type DeliveryStatus,
+  buildMailtoHref,
+  buildWhatsAppHref,
+  dispatchFormSubmission,
+} from '../utils/formSubmission';
 
 interface QuoteFields {
   name: string;
@@ -17,7 +25,7 @@ interface QuoteFields {
   notes: string;
 }
 
-type QuoteErrors = Partial<Record<'name' | 'email' | 'city', string>>;
+type QuoteErrors = Partial<Record<'name' | 'email' | 'phone' | 'city', string>>;
 
 const SCOPE_OPTIONS = [
   '2D/3D Architectural Concept & Space Planning',
@@ -32,23 +40,32 @@ const FIELD_INPUT_CLASS =
   'mt-1 w-full rounded-lg border border-[#8CCCEB]/75 bg-[#EFF8FD] px-3 py-2 text-sm text-[#171717] focus:border-[#8CCCEB] focus:bg-white';
 
 export function QuotePage() {
+  const location = useLocation();
+  const prefill = (location.state ?? null) as Partial<QuoteFields> | null;
+
   const [form, setForm] = useState<QuoteFields>({
     name: '',
     organization: '',
     email: '',
     phone: '',
     city: '',
-    serviceCategory: 'Turnkey Interior Solutions',
-    areaSqFt: '',
-    timeline: 'Within 1–3 Months',
-    scopes: ['Full Turnkey Execution & Handover'],
-    notes: '',
+    serviceCategory: prefill?.serviceCategory ?? 'Turnkey Interior Solutions',
+    areaSqFt: prefill?.areaSqFt ?? '',
+    timeline: prefill?.timeline ?? 'Within 1–3 Months',
+    scopes: prefill?.scopes?.length ? prefill.scopes : ['Full Turnkey Execution & Handover'],
+    notes: prefill?.notes ?? '',
   });
   const [errors, setErrors] = useState<QuoteErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [deliveryStatus, setDeliveryStatus] = useState<DeliveryStatus>('sending');
+  const [deliveryNote, setDeliveryNote] = useState<string | null>(null);
+  const submissionSeqRef = useRef(0);
 
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
   const cityRef = useRef<HTMLInputElement>(null);
 
   const toggleScope = (scope: string) => {
@@ -70,8 +87,14 @@ export function QuotePage() {
         return 'Please enter a valid email address.';
       }
     }
+    if (field === 'phone') {
+      const digits = value.replace(/\D/g, '');
+      if (digits.length < 7) {
+        return 'Please enter a valid phone number.';
+      }
+    }
     if (field === 'city' && value.trim().length < 2) {
-      return 'Please enter the project city or site location.';
+      return 'Please enter the city.';
     }
     return undefined;
   };
@@ -97,26 +120,88 @@ export function QuotePage() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const cityOnly = form.city.split(/[/,-]/)[0]?.trim() || form.city.trim();
+
+  const quoteSummaryLines = [
+    `Quote Request — TRUCRAFT INTERIOR`,
+    `Name: ${form.name}`,
+    `Organization: ${form.organization || 'Not specified'}`,
+    `Email: ${form.email}`,
+    `Phone: ${form.phone || 'Not specified'}`,
+    `City: ${form.city}`,
+    `Category: ${form.serviceCategory}`,
+    `Approximate Area: ${form.areaSqFt || 'Not specified'}`,
+    `Target Timeline: ${form.timeline}`,
+    `Selected Scopes: ${form.scopes.join(', ') || 'General Consultation'}`,
+    `Notes: ${form.notes || 'None'}`,
+  ];
+
+  const quoteSubject = `[TRUCRAFT Quote] ${form.name} — ${form.serviceCategory} (${form.city})`;
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors: QuoteErrors = {};
     const nameErr = validate('name', form.name);
     const emailErr = validate('email', form.email);
+    const phoneErr = validate('phone', form.phone);
     const cityErr = validate('city', form.city);
     if (nameErr) nextErrors.name = nameErr;
     if (emailErr) nextErrors.email = emailErr;
+    if (phoneErr) nextErrors.phone = phoneErr;
     if (cityErr) nextErrors.city = cityErr;
 
     setErrors(nextErrors);
+    setSubmitError(null);
     if (Object.keys(nextErrors).length > 0) {
       if (nextErrors.name) nameRef.current?.focus();
       else if (nextErrors.email) emailRef.current?.focus();
+      else if (nextErrors.phone) phoneRef.current?.focus();
       else if (nextErrors.city) cityRef.current?.focus();
       return;
     }
 
+    const currentSeq = ++submissionSeqRef.current;
+    setSubmitting(true);
+    setDeliveryStatus('sending');
+    setDeliveryNote(null);
+
+    const result = await dispatchFormSubmission(
+      quoteSubject,
+      form.email,
+      {
+        form_type: 'Project Quote Request',
+        name: form.name,
+        organization: form.organization || 'Not specified',
+        email: form.email,
+        phone: form.phone || 'Not specified',
+        city: form.city,
+        service_category: form.serviceCategory,
+        area_sq_ft: form.areaSqFt || 'Not specified',
+        timeline: form.timeline,
+        scopes: form.scopes.join(', ') || 'General Consultation',
+        notes: form.notes || 'None',
+      },
+      (finalResult) => {
+        if (submissionSeqRef.current !== currentSeq) return;
+        if (finalResult.ok) {
+          setDeliveryStatus('delivered');
+          setDeliveryNote(null);
+        } else {
+          setDeliveryStatus('failed');
+          setDeliveryNote(finalResult.errorMessage ?? null);
+        }
+      }
+    );
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setSubmitError(result.errorMessage ?? 'Unable to submit right now.');
+      return;
+    }
+
+    setDeliveryStatus(result.pending ? 'sending' : 'delivered');
     setSubmitted(true);
-    document.title = 'Quote Request Prepared | TRUCRAFT INTERIOR';
+    document.title = 'Quote Request Sent | TRUCRAFT INTERIOR';
   };
 
   return (
@@ -151,29 +236,48 @@ export function QuotePage() {
                   <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
                 </div>
                 <h2 className="text-2xl font-bold text-[#171717]">
-                  Quote Brief Prepared for {form.name}
+                  Quote Request Sent for {form.name}
                 </h2>
                 <p className="text-sm leading-relaxed text-[#4A5568]">
                   Your project brief for <strong>{form.serviceCategory}</strong> in{' '}
-                  <strong>{form.city}</strong> has been validated. Connect a backend submission
-                  endpoint when deploying to dispatch quote requests to your team inbox/CRM.
+                  <strong>{cityOnly}</strong> has been submitted. Our team will review your
+                  requirements and follow up promptly.
                 </p>
+
+                <DeliveryStatusBanner
+                  status={deliveryStatus}
+                  errorNote={deliveryNote}
+                  subject={quoteSubject}
+                  summaryLines={quoteSummaryLines}
+                />
 
                 <div className="rounded-2xl border border-[#8CCCEB]/55 bg-[#EFF8FD] p-5 text-xs space-y-1.5 text-[#171717]">
                   <p className="font-mono font-semibold uppercase text-[#171717]">Brief Summary</p>
+                  <p>Phone: {form.phone}</p>
                   <p>Category: {form.serviceCategory}</p>
                   <p>Target Timeline: {form.timeline}</p>
                   <p>Area: {form.areaSqFt || 'Not specified'}</p>
                   <p>Selected Scopes: {form.scopes.join(', ') || 'General Consultation'}</p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setSubmitted(false)}
-                  className="min-h-[48px] rounded-full border border-[#8CCCEB] px-5 py-2.5 text-sm font-semibold text-[#171717] hover:bg-[#EFF8FD]"
-                >
-                  Modify Quote Brief
-                </button>
+                <div className="flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="min-h-[48px] rounded-full border border-[#8CCCEB] px-5 py-2.5 text-sm font-semibold text-[#171717] hover:bg-[#EFF8FD]"
+                  >
+                    Modify Quote Brief
+                  </button>
+                  <a
+                    href={buildWhatsAppHref(quoteSummaryLines)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#BFE5FA] border border-[#8CCCEB] px-5 py-2.5 text-sm font-semibold text-[#171717] hover:bg-[#8CCCEB]"
+                  >
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>Also Send on WhatsApp</span>
+                  </a>
+                </div>
               </div>
             ) : (
               <form
@@ -260,8 +364,35 @@ export function QuotePage() {
                   </div>
 
                   <div>
+                    <label htmlFor="quote-phone" className="block text-xs font-semibold text-[#171717] sm:text-sm">
+                      Phone Number <span aria-hidden="true" className="text-[#A60000]">*</span>
+                    </label>
+                    <input
+                      ref={phoneRef}
+                      id="quote-phone"
+                      name="phone"
+                      type="tel"
+                      required
+                      autoComplete="tel"
+                      inputMode="tel"
+                      value={form.phone}
+                      onChange={(e) => handleFieldChange('phone', e.target.value)}
+                      onBlur={() => handleBlur('phone')}
+                      placeholder="e.g. +91 98843 49299"
+                      aria-invalid={errors.phone ? 'true' : undefined}
+                      aria-describedby={errors.phone ? 'quote-phone-err' : undefined}
+                      className={FIELD_INPUT_CLASS}
+                    />
+                    {errors.phone && (
+                      <p id="quote-phone-err" role="alert" className="mt-1 text-xs font-medium text-[#A60000]">
+                        {errors.phone}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="sm:col-span-2">
                     <label htmlFor="quote-city" className="block text-xs font-semibold text-[#171717] sm:text-sm">
-                      Site City / Location <span aria-hidden="true" className="text-[#A60000]">*</span>
+                      City <span aria-hidden="true" className="text-[#A60000]">*</span>
                     </label>
                     <input
                       ref={cityRef}
@@ -270,6 +401,7 @@ export function QuotePage() {
                       type="text"
                       required
                       autoComplete="address-level2"
+                      placeholder="e.g. Chennai"
                       value={form.city}
                       onChange={(e) => handleFieldChange('city', e.target.value)}
                       onBlur={() => handleBlur('city')}
@@ -294,8 +426,9 @@ export function QuotePage() {
                     {[
                       'Turnkey Interior Solutions',
                       'Corporate & IT Interiors',
-                      'Glass Partitions & Acoustic Cabins',
-                      'Custom Millwork & Collaborative Huddle Rooms',
+                      'Specialized Laboratory',
+                      'Commercial Spaces',
+                      'Residential',
                     ].map((cat) => (
                       <label
                         key={cat}
@@ -402,8 +535,40 @@ export function QuotePage() {
                   />
                 </div>
 
-                <MagneticButton type="submit" variant="primary" className="w-full justify-center sm:w-auto">
-                  <span>Request Tailored Quote</span>
+                {submitError && (
+                  <div
+                    role="alert"
+                    className="space-y-3 rounded-xl border border-[#A60000]/35 bg-[#FFF5F5] p-4 text-xs text-[#171717]"
+                  >
+                    <p className="font-medium text-[#A60000]">{submitError}</p>
+                    <div className="flex flex-wrap gap-2.5">
+                      <a
+                        href={buildMailtoHref(quoteSubject, quoteSummaryLines)}
+                        className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#8CCCEB] bg-white px-4 py-1.5 font-semibold text-[#171717] hover:bg-[#EFF8FD]"
+                      >
+                        <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Send via Email App</span>
+                      </a>
+                      <a
+                        href={buildWhatsAppHref(quoteSummaryLines)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#8CCCEB] bg-white px-4 py-1.5 font-semibold text-[#171717] hover:bg-[#EFF8FD]"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Send via WhatsApp</span>
+                      </a>
+                    </div>
+                  </div>
+                )}
+
+                <MagneticButton
+                  type="submit"
+                  variant="primary"
+                  disabled={submitting}
+                  className="w-full justify-center sm:w-auto"
+                >
+                  <span>{submitting ? 'Sending Quote Request...' : 'Request Tailored Quote'}</span>
                   <Send className="h-4 w-4" aria-hidden="true" />
                 </MagneticButton>
               </form>

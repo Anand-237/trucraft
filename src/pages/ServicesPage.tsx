@@ -30,8 +30,8 @@ export function ServicesPage() {
             className="mt-5 max-w-4xl text-3xl font-bold leading-[1.08] tracking-[-0.03em] text-[#171717] sm:text-4xl lg:text-5xl xl:text-6xl"
           />
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#4A5568] sm:text-lg">
-            Five specialized practice pillars engineered to deliver seamless residential,
-            corporate, IT, and laboratory environments on schedule.
+            Five specialized practice pillars engineered to deliver seamless IT campuses,
+            corporate, specialized laboratory, and residential environments on schedule.
           </p>
         </div>
       </section>

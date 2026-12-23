@@ -128,13 +128,18 @@ export function ContactCTASection() {
         </div>
 
         <p className="mt-3 text-sm leading-relaxed text-[#4A5568]">
-          Official WhatsApp Business number is currently marked as{' '}
+          Connect with <strong>{BRAND.contactPlaceholders.contactName}</strong> on WhatsApp at{' '}
           <span className="font-mono text-xs text-[#171717]">
             {BRAND.contactPlaceholders.whatsappDisplay}
-          </span>
-          . Once supplied by the client, this button links directly to{' '}
-          <code className="rounded bg-[#EFF8FD] px-1.5 py-0.5 text-xs">wa.me</code>. Meanwhile,
-          you can prepare your inquiry message below or submit via our Contact &amp; Quote forms.
+          </span>{' '}
+          or email{' '}
+          <a
+            href={BRAND.contactPlaceholders.emailHref}
+            className="font-semibold text-[#171717] underline decoration-[#8CCCEB]"
+          >
+            {BRAND.contactPlaceholders.email}
+          </a>
+          . Prepare your message below and open WhatsApp directly.
         </p>
 
         <div className="mt-4 space-y-2">
@@ -158,10 +163,21 @@ export function ContactCTASection() {
           >
             {copied ? 'Message Copied' : 'Copy Draft Message'}
           </button>
-          <MagneticButton to="/quote" variant="primary" onClick={closeWhatsAppModal}>
-            <span>Proceed to Get a Quote</span>
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </MagneticButton>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href={`https://wa.me/${BRAND.contactPlaceholders.whatsappNumber}?text=${encodeURIComponent(waMessage)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#171717] bg-white px-4 py-2 text-xs font-semibold text-[#171717] transition-colors hover:bg-[#EFF8FD]"
+            >
+              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Open WhatsApp</span>
+            </a>
+            <MagneticButton to="/quote" variant="primary" onClick={closeWhatsAppModal}>
+              <span>Proceed to Get a Quote</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </MagneticButton>
+          </div>
         </div>
       </dialog>
     </section>

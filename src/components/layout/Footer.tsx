@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, Phone, User } from 'lucide-react';
 import { BRAND, NAV_LINKS, SERVICES } from '../../data/siteData';
 import { BrandLogo } from '../common/BrandLogo';
 
-const CURRENT_YEAR = new Date().getFullYear();
+const CURRENT_YEAR = 2027;
 
 export function Footer() {
   const year = CURRENT_YEAR;
@@ -28,8 +28,8 @@ export function Footer() {
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-[#4A5568]">
               End-to-end interior solutions covering design, planning, procurement,
-              execution, installation, and project handover across residential,
-              corporate, IT, and specialized laboratory environments.
+              execution, installation, and project handover across IT campuses,
+              corporate, specialized laboratory, and residential environments.
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <span className="h-2.5 w-8 rounded-full bg-[#BFE5FA]" aria-hidden="true" />
@@ -89,7 +89,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact Placeholders & Socials */}
+          {/* Contact & Socials */}
           <div className="sm:col-span-2 lg:col-span-3 space-y-4">
             <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#171717]">
               Contact &amp; Socials
@@ -100,18 +100,34 @@ export function Footer() {
                 <span>{BRAND.contactPlaceholders.address}</span>
               </div>
               <div className="flex items-start gap-2.5">
+                <User className="mt-0.5 h-4 w-4 shrink-0 text-[#171717]" aria-hidden="true" />
+                <span className="font-medium text-[#171717]">
+                  {BRAND.contactPlaceholders.contactName}
+                </span>
+              </div>
+              <div className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#171717]" aria-hidden="true" />
-                <span>{BRAND.contactPlaceholders.phone}</span>
+                <a
+                  href={BRAND.contactPlaceholders.phoneHref}
+                  className="transition-colors hover:text-[#171717] hover:underline decoration-[#8CCCEB] decoration-2 underline-offset-4"
+                >
+                  {BRAND.contactPlaceholders.phone}
+                </a>
               </div>
               <div className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#171717]" aria-hidden="true" />
-                <span className="break-all">{BRAND.contactPlaceholders.email}</span>
+                <a
+                  href={BRAND.contactPlaceholders.emailHref}
+                  className="break-all transition-colors hover:text-[#171717] hover:underline decoration-[#8CCCEB] decoration-2 underline-offset-4"
+                >
+                  {BRAND.contactPlaceholders.email}
+                </a>
               </div>
             </div>
 
             <div className="pt-2">
               <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-[#4A5568]">
-                Social Channels (Placeholders)
+                Social Channels
               </p>
               <div className="flex flex-wrap gap-2">
                 {BRAND.contactPlaceholders.socials.map((social) => (
@@ -135,7 +151,7 @@ export function Footer() {
             &copy; {year} {BRAND.legalName}. All rights reserved.
           </p>
           <p className="font-mono text-[11px] text-[#4A5568]">
-            BRIGHT ARCHITECTURAL EDITION &bull; CLIENT ASSETS READY FOR SWAP
+            TURNKEY INTERIOR SOLUTIONS &bull; CHENNAI, INDIA
           </p>
         </div>
       </div>

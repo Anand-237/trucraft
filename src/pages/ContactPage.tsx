@@ -1,5 +1,12 @@
 import React, { useRef, useState } from 'react';
-import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
+import {
+  type DeliveryStatus,
+  buildMailtoHref,
+  buildWhatsAppHref,
+  dispatchFormSubmission,
+} from '../utils/formSubmission';
+import { DeliveryStatusBanner } from '../components/common/DeliveryStatusBanner';
+import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send, User } from 'lucide-react';
 import { BRAND } from '../data/siteData';
 import { BrandLogo } from '../components/common/BrandLogo';
 import { KineticHeading } from '../components/common/KineticHeading';
@@ -28,7 +35,12 @@ export function ContactPage() {
     message: '',
   });
   const [errors, setErrors] = useState<FieldErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [deliveryStatus, setDeliveryStatus] = useState<DeliveryStatus>('sending');
+  const [deliveryNote, setDeliveryNote] = useState<string | null>(null);
+  const submissionSeqRef = useRef(0);
 
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -73,7 +85,18 @@ export function ContactPage() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const contactSummaryLines = [
+    `Contact Inquiry — TRUCRAFT INTERIOR`,
+    `Name: ${values.fullName}`,
+    `Email: ${values.email}`,
+    `Phone: ${values.phone || 'Not specified'}`,
+    `Environment: ${values.environment}`,
+    `Message: ${values.message}`,
+  ];
+
+  const contactSubject = `[TRUCRAFT Inquiry] ${values.fullName} — ${values.environment}`;
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const nextErrors: FieldErrors = {};
     const nameErr = validateField('fullName', values.fullName);
@@ -84,6 +107,7 @@ export function ContactPage() {
     if (msgErr) nextErrors.message = msgErr;
 
     setErrors(nextErrors);
+    setSubmitError(null);
 
     if (Object.keys(nextErrors).length > 0) {
       if (nextErrors.fullName) nameRef.current?.focus();
@@ -92,8 +116,43 @@ export function ContactPage() {
       return;
     }
 
+    const currentSeq = ++submissionSeqRef.current;
+    setSubmitting(true);
+    setDeliveryStatus('sending');
+    setDeliveryNote(null);
+
+    const result = await dispatchFormSubmission(
+      contactSubject,
+      values.email,
+      {
+        form_type: 'Contact Inquiry',
+        name: values.fullName,
+        email: values.email,
+        phone: values.phone || 'Not specified',
+        environment: values.environment,
+        message: values.message,
+      },
+      (finalResult) => {
+        if (submissionSeqRef.current !== currentSeq) return;
+        if (finalResult.ok) {
+          setDeliveryStatus('delivered');
+          setDeliveryNote(null);
+        } else {
+          setDeliveryStatus('failed');
+          setDeliveryNote(finalResult.errorMessage ?? null);
+        }
+      }
+    );
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setSubmitError(result.errorMessage ?? 'Unable to submit right now.');
+      return;
+    }
+
+    setDeliveryStatus(result.pending ? 'sending' : 'delivered');
     setSubmitted(true);
-    document.title = 'Inquiry Prepared | TRUCRAFT INTERIOR';
+    document.title = 'Inquiry Sent | TRUCRAFT INTERIOR';
   };
 
   return (
@@ -120,7 +179,7 @@ export function ContactPage() {
           </p>
 
           <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-stretch">
-            {/* Left Contact Details (Clearly Labeled Placeholders) */}
+            {/* Left Contact Details */}
             <div className="lg:col-span-5">
               <div className="flex h-full flex-col justify-between rounded-[24px] border border-[#8CCCEB]/60 bg-white p-6 shadow-[0_18px_42px_-16px_rgba(23,23,23,0.08)] sm:p-8">
                 <div className="space-y-5">
@@ -137,15 +196,15 @@ export function ContactPage() {
                   </div>
 
                   <div>
-                    <span className="rounded-full bg-[#F5CE22]/35 px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#171717]">
-                      Client Contact Placeholders
+                    <span className="rounded-full bg-[#EFF8FD] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#171717] ring-1 ring-[#8CCCEB]/65">
+                      Direct Contact Details
                     </span>
                     <h2 className="mt-3 text-xl font-bold text-[#171717]">
                       Office &amp; Direct Channels
                     </h2>
                     <p className="mt-1 text-xs text-[#4A5568]">
-                      Official phone, address, and email details below are clearly marked placeholders
-                      pending client confirmation.
+                      Connect directly with our Chennai office for turnkey interior consultations,
+                      site visits, and project inquiries.
                     </p>
                   </div>
 
@@ -158,24 +217,48 @@ export function ContactPage() {
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
+                      <User className="mt-0.5 h-5 w-5 shrink-0 text-[#171717]" aria-hidden="true" />
+                      <div>
+                        <p className="font-semibold text-[#171717]">Contact Person</p>
+                        <p className="text-[#4A5568]">{BRAND.contactPlaceholders.contactName}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
                       <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#171717]" aria-hidden="true" />
                       <div>
-                        <p className="font-semibold text-[#171717]">Telephone</p>
-                        <p className="text-[#4A5568]">{BRAND.contactPlaceholders.phone}</p>
+                        <p className="font-semibold text-[#171717]">Contact Number</p>
+                        <a
+                          href={BRAND.contactPlaceholders.phoneHref}
+                          className="text-[#4A5568] transition-colors hover:text-[#171717] hover:underline decoration-[#8CCCEB] decoration-2 underline-offset-4"
+                        >
+                          {BRAND.contactPlaceholders.phone}
+                        </a>
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
                       <MessageCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#171717]" aria-hidden="true" />
                       <div>
-                        <p className="font-semibold text-[#171717]">WhatsApp Business</p>
-                        <p className="text-[#4A5568]">{BRAND.contactPlaceholders.whatsappDisplay}</p>
+                        <p className="font-semibold text-[#171717]">WhatsApp</p>
+                        <a
+                          href={`https://wa.me/${BRAND.contactPlaceholders.whatsappNumber}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#4A5568] transition-colors hover:text-[#171717] hover:underline decoration-[#8CCCEB] decoration-2 underline-offset-4"
+                        >
+                          {BRAND.contactPlaceholders.whatsappDisplay}
+                        </a>
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
                       <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#171717]" aria-hidden="true" />
                       <div>
                         <p className="font-semibold text-[#171717]">Email</p>
-                        <p className="break-all text-[#4A5568]">{BRAND.contactPlaceholders.email}</p>
+                        <a
+                          href={BRAND.contactPlaceholders.emailHref}
+                          className="break-all text-[#4A5568] transition-colors hover:text-[#171717] hover:underline decoration-[#8CCCEB] decoration-2 underline-offset-4"
+                        >
+                          {BRAND.contactPlaceholders.email}
+                        </a>
                       </div>
                     </div>
                     <div className="flex items-start gap-3">
@@ -202,26 +285,42 @@ export function ContactPage() {
                       Thank You, {values.fullName}
                     </h2>
                     <p className="text-sm leading-relaxed text-[#4A5568]">
-                      Your inquiry for <strong>{values.environment}</strong> has been validated and
-                      prepared in this frontend preview. Connect your preferred backend API or email
-                      webhook endpoint to dispatch submissions directly to TRUCRAFT INTERIOR.
+                      Your inquiry for <strong>{values.environment}</strong> has been submitted. Our
+                      team will review your request and respond shortly.
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSubmitted(false);
-                        setValues({
-                          fullName: '',
-                          email: '',
-                          phone: '',
-                          environment: 'Corporate & IT',
-                          message: '',
-                        });
-                      }}
-                      className="min-h-[48px] rounded-full border border-[#8CCCEB] px-5 py-2.5 text-sm font-semibold text-[#171717] hover:bg-[#EFF8FD]"
-                    >
-                      Send Another Inquiry
-                    </button>
+                    <DeliveryStatusBanner
+                      status={deliveryStatus}
+                      errorNote={deliveryNote}
+                      subject={contactSubject}
+                      summaryLines={contactSummaryLines}
+                    />
+                    <div className="flex flex-wrap items-center gap-3">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSubmitted(false);
+                          setValues({
+                            fullName: '',
+                            email: '',
+                            phone: '',
+                            environment: 'Corporate & IT',
+                            message: '',
+                          });
+                        }}
+                        className="min-h-[48px] rounded-full border border-[#8CCCEB] px-5 py-2.5 text-sm font-semibold text-[#171717] hover:bg-[#EFF8FD]"
+                      >
+                        Send Another Inquiry
+                      </button>
+                      <a
+                        href={buildWhatsAppHref(contactSummaryLines)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#BFE5FA] border border-[#8CCCEB] px-5 py-2.5 text-sm font-semibold text-[#171717] hover:bg-[#8CCCEB]"
+                      >
+                        <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                        <span>Follow Up on WhatsApp</span>
+                      </a>
+                    </div>
                   </div>
                 ) : (
                   <form
@@ -315,9 +414,10 @@ export function ContactPage() {
                         <div className="grid gap-2.5 sm:grid-cols-2">
                           {[
                             'Corporate & IT',
-                            'Glass Partitions & Acoustic Cabins',
-                            'Custom Millwork & Huddle Rooms',
+                            'Specialized Laboratory',
+                            'Commercial Spaces',
                             'Turnkey Full Project',
+                            'Residential',
                           ].map((opt) => (
                             <label
                               key={opt}
@@ -373,9 +473,40 @@ export function ContactPage() {
                       </div>
                     </div>
 
-                    <div className="pt-1">
-                      <MagneticButton type="submit" variant="primary" className="w-full sm:w-auto">
-                        <span>Submit Inquiry</span>
+                    <div className="space-y-3 pt-1">
+                      {submitError && (
+                        <div
+                          role="alert"
+                          className="space-y-3 rounded-xl border border-[#A60000]/35 bg-[#FFF5F5] p-4 text-xs text-[#171717]"
+                        >
+                          <p className="font-medium text-[#A60000]">{submitError}</p>
+                          <div className="flex flex-wrap gap-2.5">
+                            <a
+                              href={buildMailtoHref(contactSubject, contactSummaryLines)}
+                              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#8CCCEB] bg-white px-4 py-1.5 font-semibold text-[#171717] hover:bg-[#EFF8FD]"
+                            >
+                              <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>Send via Email App</span>
+                            </a>
+                            <a
+                              href={buildWhatsAppHref(contactSummaryLines)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#8CCCEB] bg-white px-4 py-1.5 font-semibold text-[#171717] hover:bg-[#EFF8FD]"
+                            >
+                              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>Send via WhatsApp</span>
+                            </a>
+                          </div>
+                        </div>
+                      )}
+                      <MagneticButton
+                        type="submit"
+                        variant="primary"
+                        disabled={submitting}
+                        className="w-full sm:w-auto"
+                      >
+                        <span>{submitting ? 'Sending Inquiry...' : 'Submit Inquiry'}</span>
                         <Send className="h-4 w-4" aria-hidden="true" />
                       </MagneticButton>
                     </div>

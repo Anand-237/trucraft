@@ -1,7 +1,8 @@
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { SiteLayout } from './components/layout/SiteLayout';
+import { SiteIntroPortal } from './components/common/SiteIntroPortal';
 import { HomePage } from './pages/HomePage';
 
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
@@ -46,7 +47,7 @@ function AnimatedRoutes() {
   const location = useLocation();
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence initial={false} mode="wait">
       <Suspense fallback={<PageLoader />}>
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<HomePage />} />
@@ -66,12 +67,15 @@ function AnimatedRoutes() {
 }
 
 export function App() {
+  const [introDone, setIntroDone] = useState(false);
+
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <SiteLayout>
           <AnimatedRoutes />
         </SiteLayout>
+        {!introDone && <SiteIntroPortal onComplete={() => setIntroDone(true)} />}
       </BrowserRouter>
     </MotionConfig>
   );
